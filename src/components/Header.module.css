@@ -1,0 +1,54 @@
+/* CSS Module del menú principal. Vite transforma estos nombres de clase;
+   en el JSX se usan como styles.enlace, styles.activo, etc. Los colores y la
+   tipografía base siguen viniendo del CSS global y de Tailwind. */
+
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.enlace {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.4rem 0.9rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  color: #434655;
+  text-decoration: none;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.enlace:hover {
+  color: #151b2a;
+  background: #e2e8fc;
+}
+
+/* Sección actual: no depende solo del color, también lleva subrayado. */
+.activo {
+  color: #004ac6;
+  background: #e9edff;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.35em;
+}
+
+/* El foco del teclado cumple una función distinta del estado activo. */
+.enlace:focus-visible {
+  outline: 2px solid #004ac6;
+  outline-offset: 2px;
+}
+
+/* En pantallas pequeñas el menú pasa a su propia fila y se desplaza en horizontal. */
+@media (max-width: 767px) {
+  .menu {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 0.25rem;
+  }
+  .enlace {
+    white-space: nowrap;
+  }
+}
